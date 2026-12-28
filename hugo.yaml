@@ -72,6 +72,7 @@ params:
 
   socialIcons:
     - { name: github, title: GitHub, url: "https://github.com/sowebdesign" }
+    - { name: x, title: X, url: "https://x.com/tomaszgiemza" }
 
   assets:
     favicon: favicon.ico
