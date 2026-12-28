@@ -1,0 +1,41 @@
+name: Publikacja bloga
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  buduj:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.173.2
+      TZ: Europe/Warsaw
+    steps:
+      - uses: actions/checkout@v7
+      - name: Instalacja Hugo
+        run: |
+          curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz" | tar -xz -C "$RUNNER_TEMP" hugo
+          "$RUNNER_TEMP/hugo" version
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Budowanie strony
+        run: |
+          "$RUNNER_TEMP/hugo" --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+  publikuj:
+    needs: buduj
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
