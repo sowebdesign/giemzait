@@ -1,0 +1,12 @@
+# Wynik budowania
+/public/
+/resources/
+.hugo_build.lock
+# Prywatne notatki: zostają tylko na dysku, bez kopii na GitHubie
+/_prywatne/
+# Obsidian: stan okien i ustawienia wtyczek
+.obsidian/workspace*.json
+.obsidian/plugins/
+.trash/
+Thumbs.db
+desktop.ini

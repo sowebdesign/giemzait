@@ -1,0 +1,30 @@
+{{- /* Dane schema.org: Person + WebSite, BlogPosting, ProfilePage, BreadcrumbList */ -}}
+{{- $home := site.Home.Permalink }}
+{{- $personID := printf "%s#autor" $home }}
+{{- $sameAs := slice }}{{ range site.Params.socialIcons }}{{ $sameAs = $sameAs | append .url }}{{ end }}
+{{- $person := dict "@type" "Person" "@id" $personID "name" site.Params.author "url" ("o-mnie/" | absURL) "sameAs" $sameAs }}
+{{- $graph := slice }}
+{{- if .IsHome }}
+  {{- $graph = $graph | append (dict "@type" "WebSite" "@id" (printf "%s#strona" $home) "url" $home "name" site.Title "description" site.Params.description "inLanguage" "pl-PL" "publisher" (dict "@id" $personID)) $person }}
+{{- else if and .IsPage (in site.Params.mainSections .Section) }}
+  {{- $post := dict "@type" "BlogPosting" "headline" .Title "description" (or .Description (.Summary | plainify | htmlUnescape)) "url" .Permalink "mainEntityOfPage" .Permalink "datePublished" (.PublishDate.Format "2006-01-02T15:04:05-07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00") "inLanguage" "pl-PL" "wordCount" .WordCount "author" $person "publisher" (dict "@id" $personID) }}
+  {{- $img := "" }}
+  {{- with .Params.cover.image }}{{ with $.Resources.Get . }}{{ $img = .Permalink }}{{ end }}{{ end }}
+  {{- if not $img }}{{ $img = index site.Params.images 0 | absURL }}{{ end }}
+  {{- $post = merge $post (dict "image" $img) }}
+  {{- with .GetTerms "kategorie" }}{{ $post = merge $post (dict "articleSection" (index . 0).LinkTitle) }}{{ end }}
+  {{- with .Params.tags }}{{ $post = merge $post (dict "keywords" .) }}{{ end }}
+  {{- $graph = $graph | append $post }}
+{{- else if and .IsPage (eq .RelPermalink ("o-mnie/" | relURL)) }}
+  {{- $graph = $graph | append (dict "@type" "ProfilePage" "url" .Permalink "name" .Title "inLanguage" "pl-PL" "mainEntity" $person) }}
+{{- end }}
+{{- if not (or .IsHome (eq .Kind "404")) }}
+  {{- $items := slice }}
+  {{- range $i, $p := (.Ancestors.Reverse | append .) }}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" (cond $p.IsHome "Strona główna" $p.LinkTitle) "item" $p.Permalink) }}
+  {{- end }}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $items) }}
+{{- end }}
+{{- with $graph }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end }}

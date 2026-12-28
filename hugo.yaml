@@ -1,0 +1,74 @@
+# Główna konfiguracja bloga giemza.it
+baseURL: https://giemza.it/
+title: giemza.it
+locale: pl-PL
+defaultContentLanguage: pl
+timeZone: Europe/Warsaw
+theme: PaperMod
+removePathAccents: true
+enableRobotsTXT: true
+enableInlineShortcodes: false
+summaryLength: 30
+pagination:
+  pagerSize: 50   # tyle wpisów mieści się na jednej stronie listy
+
+# Adres wpisu: giemza.it/nazwa-folderu/
+permalinks:
+  page:
+    wpisy: /:contentbasename/
+
+# Tagi z wpisów są na razie tylko słowami kluczowymi.
+# Żeby włączyć podstrony tagów, dopisz niżej wiersz:  tag: tags
+taxonomies:
+  kategoria: kategorie
+
+outputs:
+  home: [html, rss, json]   # json jest potrzebny wyszukiwarce
+
+menus:
+  main:
+    - { name: Kategorie, pageRef: /kategorie, weight: 20 }
+    - { name: O mnie, pageRef: /o-mnie, weight: 30 }
+    - { name: Szukaj, pageRef: /szukaj, weight: 40 }
+
+markup:
+  highlight:
+    noClasses: false
+  goldmark:
+    renderer:
+      unsafe: false
+
+params:
+  env: production
+  description: Blog o narzędziach, programach i sztucznej inteligencji.
+  author: giemza.it              # DO PODMIANY: imię i nazwisko
+  mainSections: [wpisy]
+  images: [og-domyslny.jpg]      # grafika udostępniania, 1200x630
+  defaultTheme: auto
+  ShowReadingTime: true
+  ShowBreadCrumbs: true
+  ShowPostNavLinks: true
+  ShowCodeCopyButtons: true
+  ShowToc: true
+  TocOpen: false
+  hideAuthor: true
+  disableLangToggle: true
+
+  # Nagłówek strony głównej (oryginalny układ PaperMod)
+  homeInfoParams:
+    Title: "Cześć! 👋"
+    Content: >-
+      Piszę o narzędziach, programach i sztucznej inteligencji.
+      Tu zapisuję to, co sprawdzam i z czego korzystam.
+
+  # Blok na dole każdej strony
+  kontakt:
+    tekst: Masz pytanie albo uwagę do wpisu? Napisz.
+    email: ""                    # po ustawieniu poczty wpisz adres, pojawi się sam
+
+  socialIcons:
+    - { name: github, title: GitHub, url: "https://github.com/sowebdesign" }
+
+  assets:
+    favicon: favicon.ico
+    theme_color: "#1d4ed8"

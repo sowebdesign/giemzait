@@ -1,0 +1,12 @@
+{{- /* Data · czas czytania · kategoria */ -}}
+{{- $meta := slice }}
+{{- if not .Date.IsZero }}
+  {{- $meta = $meta | append (printf "<time datetime='%s'>%s</time>" (.Date.Format "2006-01-02") (.Date | time.Format ":date_long")) }}
+{{- end }}
+{{- if .Param "ShowReadingTime" }}
+  {{- $meta = $meta | append (printf "<span>%s czytania</span>" (i18n "read_time" .ReadingTime)) }}
+{{- end }}
+{{- range .GetTerms "kategorie" }}
+  {{- $meta = $meta | append (printf "<a class='meta-kategoria' href='%s'>%s</a>" .RelPermalink (.LinkTitle | htmlEscape)) }}
+{{- end }}
+{{- delimit $meta "&nbsp;·&nbsp;" | safeHTML -}}

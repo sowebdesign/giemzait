@@ -1,0 +1,19 @@
+/* Własne style bloga. Motywu w themes/ nie edytujemy. */
+:root { --akcent: #1d4ed8; }
+:root[data-theme="dark"] { --akcent: #8ab4f8; }
+
+body, button, input {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+code, pre, kbd { font-family: "Cascadia Code", Consolas, ui-monospace, Menlo, monospace; }
+
+.md-content a { color: var(--akcent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--akcent); outline-offset: 3px; }
+
+
+.meta-kategoria { position: relative; z-index: 1; color: var(--akcent); }
+
+.kontakt { max-width: calc(var(--main-width) + var(--gap) * 2); margin: 24px auto 0; padding: 32px var(--gap) 8px; text-align: center; border-top: 1px solid var(--border); }
+.kontakt h2 { font-size: 22px; margin-bottom: 8px; }
+.kontakt p { color: var(--secondary); font-size: 16px; }
+.kontakt-mail { color: var(--akcent); text-decoration: underline; }

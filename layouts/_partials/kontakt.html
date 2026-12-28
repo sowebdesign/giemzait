@@ -1,0 +1,8 @@
+{{- with site.Params.kontakt }}
+<section class="kontakt" id="kontakt" aria-labelledby="kontakt-tytul">
+  <h2 id="kontakt-tytul">Kontakt</h2>
+  {{- with .tekst }}<p>{{ . }}</p>{{ end }}
+  {{- with .email }}<p><a class="kontakt-mail" href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+  {{ partial "social_icons.html" (dict) }}
+</section>
+{{- end }}
