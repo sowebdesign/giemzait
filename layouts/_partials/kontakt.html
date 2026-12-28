@@ -2,7 +2,21 @@
 <section class="kontakt" id="kontakt" aria-labelledby="kontakt-tytul">
   <h2 id="kontakt-tytul">Kontakt</h2>
   {{- with .tekst }}<p>{{ . }}</p>{{ end }}
-  {{- with .email }}<p><a class="kontakt-mail" href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+  {{- if and .emailNazwa .emailDomena }}
+  {{- /* W kodzie strony nie ma gotowego adresu; składa go przeglądarka */}}
+  <p><span id="kontakt-mail" data-n="{{ .emailNazwa }}" data-d="{{ .emailDomena }}">{{ .emailNazwa }} (małpa) {{ .emailDomena }}</span></p>
+  <script>
+    (function () {
+      var s = document.getElementById("kontakt-mail");
+      var adres = s.dataset.n + String.fromCharCode(64) + s.dataset.d;
+      var a = document.createElement("a");
+      a.className = "kontakt-mail";
+      a.href = "mail" + "to:" + adres;
+      a.textContent = adres;
+      s.replaceWith(a);
+    })();
+  </script>
+  {{- end }}
   {{ partial "social_icons.html" (dict) }}
 </section>
 {{- end }}
