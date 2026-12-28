@@ -40,7 +40,7 @@ markup:
 
 params:
   label:
-    text: "Tomasz Giemza blog" 
+    text: "Giemza.it blog" 
   env: production
   tytulGlowna: "Tomasz Giemza blog"   # tytuł w Google
   description: Blog o narzędziach, programach i sztucznej inteligencji.
