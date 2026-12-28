@@ -26,7 +26,7 @@ jobs:
         uses: actions/configure-pages@v6
       - name: Budowanie strony
         run: |
-          "$RUNNER_TEMP/hugo" --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+          "$RUNNER_TEMP/hugo" --gc --minify
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
