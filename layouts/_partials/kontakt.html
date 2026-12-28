@@ -6,10 +6,24 @@
   {{- if and .emailNazwa .emailDomena }}
   {{- /* W kodzie strony nie ma gotowego adresu; składa go przeglądarka */}}
   <noscript><p>E-mail: {{ .emailNazwa }} (małpa) {{ .emailDomena }}</p></noscript>
+  <div id="mail-info" class="mail-info" role="status"></div>
   <script>
-    document.querySelectorAll(".ikona-mail").forEach(function (a) {
-      a.href = "mail" + "to:" + a.dataset.n + String.fromCharCode(64) + a.dataset.d;
-    });
+    (function () {
+      var info = document.getElementById("mail-info"), czas;
+      document.querySelectorAll(".ikona-mail").forEach(function (a) {
+        var adres = a.dataset.n + String.fromCharCode(64) + a.dataset.d;
+        a.href = "mail" + "to:" + adres;
+        a.addEventListener("click", function () {
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(adres).then(function () {
+            info.textContent = "Skopiowano adres: " + adres;
+            info.classList.add("widoczny");
+            clearTimeout(czas);
+            czas = setTimeout(function () { info.classList.remove("widoczny"); }, 4000);
+          }, function () {});
+        });
+      });
+    })();
   </script>
   {{- end }}
 </section>
