@@ -39,10 +39,12 @@ markup:
       unsafe: false
 
 params:
+  label:
+    text: "Tomasz Giemza blog" 
   env: production
-  tytulGlowna: "giemza.it: blog o narzędziach, programach i AI"   # tytuł w Google
+  tytulGlowna: "Tomasz Giemza blog"   # tytuł w Google
   description: Blog o narzędziach, programach i sztucznej inteligencji.
-  author: giemza.it              # DO PODMIANY: imię i nazwisko
+  author: Tomasz Giemza
   mainSections: [wpisy]
   images: [og-domyslny.jpg]      # grafika udostępniania, 1200x630
   defaultTheme: auto
@@ -57,7 +59,7 @@ params:
 
   # Nagłówek strony głównej (oryginalny układ PaperMod)
   homeInfoParams:
-    Title: "Cześć! 👋"
+    Title: "Cześć! Nazywam się Tomasz Giemza 👋"
     Content: >-
       Piszę o narzędziach, programach i sztucznej inteligencji.
       Tu zapisuję to, co sprawdzam i z czego korzystam.
@@ -65,7 +67,7 @@ params:
   # Blok na dole każdej strony
   kontakt:
     tekst: Masz pytanie albo uwagę do wpisu? Napisz.
-    email: ""                    # po ustawieniu poczty wpisz adres, pojawi się sam
+    email: "tomek@giemza.it"                    # po ustawieniu poczty wpisz adres, pojawi się sam
 
   socialIcons:
     - { name: github, title: GitHub, url: "https://github.com/sowebdesign" }

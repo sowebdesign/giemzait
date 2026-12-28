@@ -2,5 +2,10 @@
   "useMarkdownLinks": true,
   "newLinkFormat": "relative",
   "attachmentFolderPath": "./",
-  "userIgnoreFilters": ["themes/", "layouts/", "assets/", "static/"]
+  "userIgnoreFilters": [
+    "themes/",
+    "layouts/",
+    "assets/",
+    "static/"
+  ]
 }
