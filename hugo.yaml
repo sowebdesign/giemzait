@@ -40,9 +40,9 @@ markup:
 
 params:
   label:
-    text: "Giemza.it blog" 
+    text: "Giemza.it" 
   env: production
-  tytulGlowna: "Tomasz Giemza blog"   # tytuł w Google
+  tytulGlowna: "Giemza.it blog"   # tytuł w Google
   description: Blog o narzędziach, programach i sztucznej inteligencji.
   author: Tomasz Giemza
   mainSections: [wpisy]
@@ -59,7 +59,7 @@ params:
 
   # Nagłówek strony głównej (oryginalny układ PaperMod)
   homeInfoParams:
-    Title: "Cześć! Nazywam się Tomasz Giemza 👋"
+    Title: "Cześć! Jestem Tomek 👋"
     Content: >-
       Piszę o narzędziach, programach i sztucznej inteligencji.
       Tu zapisuję to, co sprawdzam i z czego korzystam.

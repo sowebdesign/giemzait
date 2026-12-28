@@ -52,4 +52,4 @@ Najpierw sprawdź w Search Console, kiedy to się zaczęło i których stron dot
 
 Potem przejrzyj teksty. Słabe popraw, połącz albo usuń. I uzbrój się w cierpliwość, bo Google może potrzebować miesięcy, żeby znów zaufać stronie. Trzysta artykułów powstało w jeden wtorek. Sprzątanie potrwa nawet długie lata.
 
-*Tomasz Giemza*
+*Tomek Giemza*
