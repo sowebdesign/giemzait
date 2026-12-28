@@ -1,4 +1,4 @@
-{{- /* Kopia baseof.html z PaperMod; jedyna zmiana to wiersz z kontakt.html */ -}}
+{{- /* Kopia baseof.html z PaperMod; zmiany: wiersz z kontakt.html i tytuły w <head> */ -}}
 {{- if lt hugo.Version "0.158.0" }}
 {{- errorf "=> hugo v0.158.0 or greater is required for hugo-PaperMod to build " }}
 {{- end -}}
@@ -14,7 +14,14 @@
 {{- end }}
 
 <head>
-    {{- partial "head.html" . }}
+    {{- /* Pełny tytuł strony głównej i polski tytuł strony 404 */}}
+    {{- $head := partial "head.html" . }}
+    {{- if .IsHome }}
+    {{- $head = replace $head (printf "<title>%s</title>" site.Title) (printf "<title>%s</title>" site.Params.tytulGlowna) }}
+    {{- else if eq .Kind "404" }}
+    {{- $head = replace $head .Title "Nie znaleziono strony" }}
+    {{- end }}
+    {{- $head | safeHTML }}
 </head>
 
 {{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) }}

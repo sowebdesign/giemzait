@@ -40,6 +40,7 @@ markup:
 
 params:
   env: production
+  tytulGlowna: "giemza.it: blog o narzędziach, programach i AI"   # tytuł w Google
   description: Blog o narzędziach, programach i sztucznej inteligencji.
   author: giemza.it              # DO PODMIANY: imię i nazwisko
   mainSections: [wpisy]

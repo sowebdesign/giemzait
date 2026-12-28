@@ -17,3 +17,4 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--akcent); outlin
 .kontakt h2 { font-size: 22px; margin-bottom: 8px; }
 .kontakt p { color: var(--secondary); font-size: 16px; }
 .kontakt-mail { color: var(--akcent); text-decoration: underline; }
+.post-content > a { color: var(--akcent); }
