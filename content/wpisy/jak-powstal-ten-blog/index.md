@@ -2,9 +2,13 @@
 title: "Jak powstał ten blog: Hugo, PaperMod i GitHub Pages"
 description: Blog bez bazy danych i bez panelu administracyjnego. Z czego się składa i jak trafia do sieci.
 date: 2026-12-28
-kategorie: [Narzędzia]
-tags: [hugo, github pages, obsidian]
-draft: false
+kategorie:
+  - Narzędzia
+tags:
+  - hugo
+  - github pages
+  - obsidian
+draft: true
 ---
 
 Ten blog nie ma bazy danych ani panelu administracyjnego. Każdy wpis to zwykły plik tekstowy, a strona jest zestawem gotowych plików HTML.

@@ -1,6 +1,6 @@
 ---
 title: O mnie
-description: Tomasz Giemza. Projektuję strony internetowe, a tutaj piszę o nowych technologiach, programach, bezpieczeństwie i AI.
+description: Projektuję strony internetowe, a tutaj piszę o nowych technologiach, programach, bezpieczeństwie i AI.
 hideMeta: true
 ShowToc: false
 ShowBreadCrumbs: false
@@ -31,4 +31,4 @@ Piszę prosto. Jeśli czegoś nie da się wyjaśnić normalnym językiem, to pew
 
 ## Pogadajmy
 
-Znajdziesz mnie na [iksie](https://x.com/tomaszgiemza). A jeśli potrzebujesz strony dla swojej firmy, zapraszam na [soweb.pl](https://soweb.pl/).
+Znajdziesz mnie na [iksie](https://x.com/tomaszgiemza). A jeśli potrzebujesz strony, zapraszam na [soweb.pl](https://soweb.pl/).
