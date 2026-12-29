@@ -2,10 +2,18 @@
 title: "Blog na Hugo zamiast WordPressa: 100/100 w teście Google krok po kroku"
 description: Jak postawiłem bloga bez WordPressa i bez opłat za hosting. Hugo, GitHub Pages, Obsidian i Git, od pustego folderu do 100/100 w PageSpeed.
 date: 2026-12-29
-kategorie: [Narzędzia]
-tags: [hugo, github pages, obsidian, git, wordpress, pagespeed]
-aliases: [/jak-powstal-ten-blog/]
-draft: true
+kategorie:
+  - Narzędzia
+tags:
+  - hugo
+  - github pages
+  - obsidian
+  - git
+  - wordpress
+  - pagespeed
+aliases:
+  - /jak-powstal-ten-blog/
+draft: false
 ---
 
 Chciałem prostego bloga. Tekst, kilka kategorii, wyszukiwarka i koniec. WordPress dałby mi do tego bazę danych, panel logowania, wtyczki i stałą listę rzeczy do aktualizowania. Trochę jak wynajęcie TIR-a, żeby przewieźć rower.
@@ -13,8 +21,6 @@ Chciałem prostego bloga. Tekst, kilka kategorii, wyszukiwarka i koniec. WordPre
 <!--more-->
 
 Postawiłem więc bloga na Hugo i trzymam go za darmo na GitHubie. W teście Google PageSpeed dostał 100/100 we wszystkich czterech kategoriach, i to w wersji na telefon.
-
-![Wynik 100 na 100 dla giemza.it w teście PageSpeed Insights na urządzeniu mobilnym](pagespeed-100.webp)
 
 Poniżej cała droga, razem z błędami, które zrobiłem po drodze.
 
@@ -108,7 +114,8 @@ Dopóki jest `draft: true`, wpisu nie ma na stronie.
 
 W ustawieniach Obsidiana wyłącz **Wikilinki**. Linki w stylu `[[notatka]]` działają tylko w Obsidianie, na blogu zostaną zwykłym tekstem w nawiasach.
 
-[obsidian-hugo](obsidian-hugo.webp)
+![Valut Obsidiana z Hugo](obsidian-hugo.webp)
+
 ## Krok 5: publikowanie przez Git
 
 Żeby nie skakać między programami, zainstalowałem w Obsidianie wtyczkę **Git**. Piszę, zmieniam `draft` na `false`, uruchamiam polecenie (Ctrl+P) **Commit-and-sync** i po chwili wpis jest w sieci.
@@ -130,7 +137,7 @@ Efekt: na symulowanym telefonie z wolnym internetem główna treść pojawia si�
 
 Dla porządku: 100 w kategorii SEO nie oznacza pierwszego miejsca w Google. Oznacza, że technicznie nic nie przeszkadza. Resztę musi zrobić treść.
 
-[pagespeed-100](pagespeed-100.webp)
+![Wynik PageSpeed 100/100](pagespeed-100.webp)
 ## Czy polecam
 
 Tak, jeśli piszesz głównie teksty i nie przeraża Cię edycja pliku konfiguracyjnego. Pierwsze ustawienie wymaga cierpliwości. Ja korzystałem przy tym z pomocy AI i dzięki temu poszło dużo szybciej.
@@ -138,3 +145,5 @@ Tak, jeśli piszesz głównie teksty i nie przeraża Cię edycja pliku konfigura
 Nie, jeśli potrzebujesz sklepu albo chcesz wszystko wyklikać.
 
 Zanim więc odruchowo zainstalujesz WordPressa, zadaj sobie jedno pytanie: co na tej stronie będzie się zmieniać oprócz tekstu? Jeśli nic, to TIR może zostać na parkingu.
+
+*Tomek Giemza*
