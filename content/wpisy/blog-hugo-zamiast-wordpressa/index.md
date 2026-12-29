@@ -140,10 +140,12 @@ Dla porządku: 100 w kategorii SEO nie oznacza pierwszego miejsca w Google. Ozna
 ![Wynik PageSpeed 100/100](pagespeed-100.webp)
 ## Czy polecam
 
-Tak, jeśli piszesz głównie teksty i nie przeraża Cię edycja pliku konfiguracyjnego. Pierwsze ustawienie wymaga cierpliwości. Ja korzystałem przy tym z pomocy AI i dzięki temu poszło dużo szybciej.
+Tak, jeśli piszesz głównie teksty i nie przeraża Cię edycja pliku konfiguracyjnego. Pierwsze ustawienie wymaga cierpliwości. Ja korzystałem przy tym z pomocy Claude Code i dzięki temu poszło dużo szybciej. Od pomysłu do publikacje posta minęło mniej niż 2 godziny :-)
 
 Nie, jeśli potrzebujesz sklepu albo chcesz wszystko wyklikać.
 
 Zanim więc odruchowo zainstalujesz WordPressa, zadaj sobie jedno pytanie: co na tej stronie będzie się zmieniać oprócz tekstu? Jeśli nic, to TIR może zostać na parkingu.
+
+Zdjęcie Hugo: [Komputer Świat](https://www.komputerswiat.pl/dom/rozrywka/pamietacie-ten-program-przyciagal-przed-telewizory-cala-polske/scp263e)
 
 *Tomek Giemza*
