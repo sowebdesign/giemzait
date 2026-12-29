@@ -42,7 +42,7 @@ params:
   label:
     text: "Giemza.it" 
   env: production
-  tytulGlowna: "Giemza.it blog"   # tytuł w Google
+  tytulGlowna: "Giemza.it - blog o nowych technologiach, AI i internecie"   # tytuł w Google
   description: Blog o narzędziach, programach i sztucznej inteligencji.
   author: Tomasz Giemza
   mainSections: [wpisy]
