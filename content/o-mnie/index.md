@@ -1,7 +1,7 @@
 ---
 title: O mnie
 description: "Cześć, tu Tomek. Na **giemza.it** dzielę się tym, co w IT i nowych technologiach mnie porusza: testami, sprawdzonymi rozwiązaniami i narzędziami, których sam używam."
-hideMeta: true
+hideMeta: false
 ShowToc: false
 ShowBreadCrumbs: false
 ShowPostNavLinks: false
