@@ -1,14 +1,11 @@
 ---
 title: O mnie
-description: Projektuję strony internetowe, a tutaj piszę o nowych technologiach, programach, bezpieczeństwie i AI.
+description: "Cześć, tu Tomek. Na **giemza.it** dzielę się tym, co w IT i nowych technologiach mnie porusza: testami, sprawdzonymi rozwiązaniami i narzędziami, których sam używam."
 hideMeta: true
 ShowToc: false
 ShowBreadCrumbs: false
 ShowPostNavLinks: false
 ---
-
-Cześć, tu Tomek. Na **giemza.it** dzielę się tym, co w IT i nowych technologiach mnie porusza: testami, sprawdzonymi rozwiązaniami i narzędziami, których sam używam.
-
 Na co dzień projektuję strony internetowe dla małych firm. Robię to jako [SOWEB](https://soweb.pl/), jednoosobowo: od pierwszego szkicu, przez teksty, po moment, w którym strona rusza. Wcześniej przez 12 lat prowadziłem własną firmę, więc dobrze wiem, jak to wygląda po drugiej stronie biurka.
 
 Mieszkam w Kudowie-Zdroju i pracuję zdalnie z ludźmi z całej Polski.
