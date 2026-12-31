@@ -21,6 +21,12 @@ przyciski:
 - **Podstawy SEO** Tytuły, opisy i budowa strony czytelna dla Google.
 - **Opieka po starcie** Jeśli chcesz, dalej dbam o stronę.
 
+## Ile kosztuje strona
+
+- **Strona wizytówka** Jedna strona z opisem firmy, ofertą i kontaktem. Dobra na start. **Cena: 600 zł**
+- **Strona firmowa** Kilka podstron: oferta, o firmie, realizacje i kontakt. **Cena: do ustalenia**
+- **Strona z dodatkami** Większa strona, na przykład z blogiem albo rezerwacjami. **Cena: 1200 zł**
+
 ## Jak pracujemy
 
 1. **Rozmowa** Opowiadasz o firmie, klientach i o tym, czego dziś brakuje.
@@ -32,7 +38,7 @@ przyciski:
 
 ### Ile kosztuje strona?
 
-To zależy od liczby podstron i dodatków, takich jak sklep czy rezerwacje. Dokładną cenę poznasz przed podpisaniem umowy.
+Ceny znajdziesz wyżej. Jeśli potrzebujesz czegoś więcej, na przykład sklepu, dostaniesz dokładną wycenę przed podpisaniem umowy.
 
 ### Ile to trwa?
 

@@ -57,6 +57,7 @@ body { overflow-x: clip; }
 .post-entry, .kafel, .md-sekcja li { margin: 0; padding: 26px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--entry); box-shadow: var(--cien); }
 .md-sekcja li { color: var(--secondary); line-height: 1.6; }
 .md-sekcja li strong { display: block; margin-bottom: 6px; color: var(--primary); font: 600 20px/1.3 "Outfit", "Segoe UI", sans-serif; }
+.md-sekcja li strong:not(:first-child) { margin: 16px 0 0; }
 .md-sekcja ol { counter-reset: krok; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 .md-sekcja ol li { counter-increment: krok; }
 .md-sekcja ol li::before { content: counter(krok); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 16px; border-radius: 10px; background: var(--primary); color: var(--theme); font-weight: 700; }
