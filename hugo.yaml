@@ -43,8 +43,8 @@ params:
   label:
     text: "Giemza.it" 
   env: production
-  tytulGlowna: "Giemza.it - blog o nowych technologiach, AI i internecie"   # tytuł w Google
-  description: Blog o narzędziach, programach i sztucznej inteligencji.
+  tytulGlowna: "Giemza.it - strony internetowe dla firm"   # tytuł w Google
+  description: Projektuję nowoczesne strony internetowe dla małych firm.
   author: Tomasz Giemza
   mainSections: [wpisy]
   images: [og-domyslny.jpg]      # grafika udostępniania, 1200x630
@@ -64,7 +64,7 @@ params:
   # Góra strony głównej (sekcja pod spodem: content/_index.md)
   homeInfoParams:
     etykieta: Strony internetowe i blog
-    Title: "Cześć! Jestem Tomek 👋"
+    Title: "Cześć! Jestem Tomek i projektuję strony internetowe 👋"
     Content: >-
       Projektuję strony dla małych firm. Na blogu piszę o narzędziach,
       programach i sztucznej inteligencji, które sam sprawdzam.
