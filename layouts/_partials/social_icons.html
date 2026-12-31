@@ -1,13 +1,13 @@
-{{- /* Ikony z PaperMod plus e-mail; adres składa dopiero przeglądarka (skrypt w kontakt.html) */ -}}
-<div class="social-icons" {{ with .align }}align="{{ . }}"{{ end }}>
+{{- /* E-mail i ikony z hugo.yaml; adres składa dopiero przeglądarka (skrypt w kontakt.html) */ -}}
+<div class="social-icons">
+  {{- with site.Params.kontakt }}{{ if and .emailNazwa .emailDomena }}
+  <a class="ikona-mail" href="{{ "#kontakt" | absLangURL }}" data-n="{{ .emailNazwa }}" data-d="{{ .emailDomena }}" title="Napisz e-mail" aria-label="Napisz e-mail">
+    {{ partial "svg.html" (dict "name" "email") }}
+  </a>
+  {{- end }}{{ end }}
   {{- range site.Params.socialIcons }}
   <a href="{{ trim .url " " | safeURL }}" target="_blank" rel="noopener noreferrer me" title="{{ .title | default .name }}" aria-label="{{ .title | default .name }}">
     {{ partial "svg.html" . }}
   </a>
   {{- end }}
-  {{- with site.Params.kontakt }}{{ if and .emailNazwa .emailDomena }}
-  <a class="ikona-mail" href="#kontakt" data-n="{{ .emailNazwa }}" data-d="{{ .emailDomena }}" title="Napisz e-mail" aria-label="Napisz e-mail">
-    {{ partial "svg.html" (dict "name" "email") }}
-  </a>
-  {{- end }}{{ end }}
 </div>

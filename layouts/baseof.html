@@ -24,14 +24,14 @@
     {{- $head | safeHTML }}
 </head>
 
-{{- $waska := and .IsPage (not (in (slice "oferta" "kontakt") .Layout)) }}
+{{- $waska := .IsPage }}
 <body class="{{ if $waska }}waska{{ else }}list szeroka{{ end }}" id="top">
     {{ partialCached "header.html" . .Page -}}
     <main class="main" id="tresc">
         {{- block "main" . }}{{ end }}
     </main>
-    {{ partial "kontakt.html" . }}
     {{ partialCached "stopka.html" . }}
+    {{ partialCached "kontakt.html" . }}
     {{ partialCached "szukaj-okno.html" . }}
     {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
 </body>

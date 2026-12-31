@@ -3,7 +3,7 @@
 <a class="pomin" href="#tresc">Przejdź do treści</a>
 <header class="header">
   <div class="header-nav">
-    <a class="logo-link" href="{{ "" | absLangURL }}"><span class="logo-znak" aria-hidden="true">G</span>{{ site.Params.label.text }}</a>
+    {{ partial "logo.html" . }}
     <nav id="menu" class="menu-glowne" aria-label="Główne menu">
       <ul>
         {{- range site.Menus.main }}

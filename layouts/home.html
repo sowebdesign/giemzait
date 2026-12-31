@@ -1,11 +1,22 @@
 {{- define "main" }}
-{{- $h := site.Params.homeInfoParams }}
-{{ partial "hero.html" (dict "etykieta" $h.etykieta "tytul" $h.Title "opis" $h.Content "przyciski" $h.przyciski) }}
-{{ partial "sekcje.html" . }}
-{{- $wpisy := (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse }}
-<section class="sekcja">
-  <h2>Najnowsze wpisy</h2>
-  <div class="siatka">{{ range first 6 $wpisy }}{{ partial "karta.html" . }}{{ end }}</div>
-  {{- if gt (len $wpisy) 6 }}<p class="przyciski"><a class="przycisk przycisk-jasny" href="{{ "wpisy/" | relURL }}">Wszystkie wpisy</a></p>{{ end }}
+{{ partial "hero.html" . }}
+{{- range slice (dict "id" "wpisy" "nazwa" "Wpisy" "ile" 6) (dict "id" "projekty" "nazwa" "Projekty" "ile" 3) (dict "id" "notatki" "nazwa" "Notatki" "ile" 3) }}
+{{- $strony := (where site.RegularPages "Section" .id).ByDate.Reverse }}
+{{ partial "dzial.html" (merge . (dict "url" (printf "%s/" .id) "strony" $strony)) }}
+{{- end }}
+{{- with site.Params.baner }}
+<section class="cta" id="kontakt" aria-labelledby="kontakt-tytul">
+  <h2 id="kontakt-tytul">{{ .tytul }}</h2>
+  {{- $baner := . }}
+  {{- with site.Params.kontakt }}
+  <p>Mój e-mail: <a class="ikona-mail" href="#kontakt" data-n="{{ .emailNazwa }}" data-d="{{ .emailDomena }}"><span class="mail-tekst">{{ .emailNazwa }} (małpa) {{ .emailDomena }}</span></a></p>
+  {{- end }}
+  <div class="cta-linki">
+    {{- with site.Params.kontakt }}
+    <a class="przycisk ikona-mail" href="#kontakt" data-n="{{ .emailNazwa }}" data-d="{{ .emailDomena }}">{{ $baner.przyciskEmail }}</a>
+    {{- end }}
+    {{- with .link }}<a class="przycisk przycisk-jasny" href="{{ .url }}">{{ .tekst }}</a>{{ end }}
+  </div>
 </section>
+{{- end }}
 {{- end }}

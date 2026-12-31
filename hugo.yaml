@@ -27,10 +27,10 @@ outputs:
 
 menus:
   main:
-    - { name: Oferta, pageRef: /oferta, weight: 10 }
-    - { name: Blog, pageRef: /wpisy, weight: 20 }
-    - { name: O mnie, pageRef: /o-mnie, weight: 30 }
-    - { name: Kontakt, pageRef: /kontakt, weight: 40 }
+    - { name: Wpisy, pageRef: /wpisy, weight: 20 }
+    - { name: Projekty, pageRef: /projekty, weight: 30 }
+    - { name: Notatki, pageRef: /notatki, weight: 40 }
+    - { name: O mnie, pageRef: /o-mnie, weight: 50 }
 
 markup:
   highlight:
@@ -43,8 +43,8 @@ params:
   label:
     text: "Giemza.it" 
   env: production
-  tytulGlowna: "Giemza.it - strony internetowe dla firm"   # tytuł w Google
-  description: Projektuję nowoczesne strony internetowe dla małych firm.
+  tytulGlowna: "Giemza.it - blog o nowych technologiach, AI i internecie"   # tytuł w Google
+  description: Blog o narzędziach, programach i sztucznej inteligencji.
   author: Tomasz Giemza
   mainSections: [wpisy]
   images: [og-domyslny.jpg]      # grafika udostępniania, 1200x630
@@ -59,42 +59,29 @@ params:
   disableLangToggle: true
 
   hideFooter: true   # zamiast stopki motywu jest layouts/_partials/stopka.html
-  stopka: Strony internetowe dla małych firm oraz blog o narzędziach, programach i AI.
 
-  # Góra strony głównej (sekcja pod spodem: content/_index.md)
+  # Góra strony głównej i strony „O mnie”
   homeInfoParams:
-    etykieta: Strony internetowe
-    Title: "Cześć! Jestem Tomek i projektuję strony"
+    zdjecie: tomasz-giemza.webp   # plik w folderze static
+    Title: "Cześć! Jestem Tomek 👋"
     Content: >-
-      Projektuję strony dla małych firm. Na blogu piszę o narzędziach,
-      programach i sztucznej inteligencji, które sam używam.
-    przyciski:
-      - { tekst: Zobacz ofertę, url: oferta/strony-internetowe/ }
-      - { tekst: Czytaj blog, url: wpisy/ }
+      Piszę o narzędziach, programach i sztucznej inteligencji.
+      Tu zapisuję to, co sprawdzam i z czego korzystam.
 
-  # Ciemny blok na dole stron
-  blokOferta:
-    tytul: Potrzebujesz strony?
-    tekst: Opowiedz mi o swojej firmie. Przygotuję plan i dobrą cenę.
-    przyciski:
-      - { tekst: Napisz do mnie, url: kontakt/ }
-      - { tekst: Zobacz ofertę, url: oferta/strony-internetowe/ }
-  # Ten sam blok pod wpisami i na liście wpisów
-  blokWpis:
+  # Ciemny baner na stronie głównej (e-mail bierze z pola kontakt)
+  baner:
     tytul: Masz pytanie albo uwagę?
-    tekst: Napisz. A jeśli potrzebujesz strony, zobacz, jak pracuję.
-    przyciski:
-      - { tekst: Kontakt, url: kontakt/ }
-      - { tekst: Oferta, url: oferta/strony-internetowe/ }
+    przyciskEmail: Napisz do mnie
+    link: { tekst: Sprawdź ofertę, url: "https://soweb.pl/" }
 
-  # E-mail i telefon na stronie Kontakt i w stopce
+  # E-mail w banerze i w stopce
   kontakt:
     emailNazwa: tomek          # część przed @; nie wpisuj tu całego adresu, repo jest publiczne
     emailDomena: giemza.it
-    telefon: "725 667 231"
 
   socialIcons:
     - { name: x, title: X, url: "https://x.com/tomaszgiemza" }
+    - { name: github, title: GitHub, url: "https://github.com/sowebdesign" }
     
   assets:
     favicon: favicon.ico

@@ -1,0 +1,6 @@
+{{- define "main" }}
+{{ partial "hero.html" . }}
+<div class="post-content md-content">
+  {{ partial "anchored_headings.html" .Content }}
+</div>
+{{- end }}

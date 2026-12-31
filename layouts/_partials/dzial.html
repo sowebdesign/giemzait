@@ -1,0 +1,16 @@
+{{- /* Dział na stronie głównej: nazwa po lewej, link do całości po prawej, pod spodem najnowsze teksty */ -}}
+{{- $url := .url }}
+<section class="dzial" aria-labelledby="dzial-{{ .id }}">
+  <div class="dzial-gora">
+    <h2 id="dzial-{{ .id }}">{{ .nazwa }}</h2>
+    <a href="{{ $url | relURL }}" aria-label="Czytaj wszystko: {{ .nazwa }}">Czytaj wszystko</a>
+  </div>
+  {{- range first .ile .strony }}
+  <article class="post-entry">
+    <h3><a class="karta-link" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="karta-opis dwie-linie">{{ or .Description (.Summary | plainify | htmlUnescape) }}</p>
+  </article>
+  {{- else }}
+  <p class="pusto">Pierwsze teksty pojawią się wkrótce.</p>
+  {{- end }}
+</section>

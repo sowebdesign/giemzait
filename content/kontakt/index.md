@@ -1,7 +1,5 @@
 ---
-title: Kontakt
-naglowek: Porozmawiajmy o Twojej stronie
-description: Potrzebujesz strony albo masz pytanie? Napisz lub zadzwoń.
-layout: kontakt
-etykieta: Kontakt
+title: Do usunięcia
+draft: true
 ---
+Ten folder można usunąć. Strona nie jest publikowana.

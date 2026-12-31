@@ -1,5 +1,5 @@
-{{- /* Puste kategorie i strona 404 poza Google; kategoria wraca sama po pierwszym wpisie */ -}}
-{{- if or (eq .Kind "404") (and (eq .Kind "term") (not .RegularPages)) }}
+{{- /* Puste kategorie i działy oraz strona 404 poza Google; kategoria wraca sama po pierwszym wpisie */ -}}
+{{- if or (eq .Kind "404") (and (in (slice "term" "section") .Kind) (not .RegularPages)) }}
 <meta name="robots" content="noindex, follow">
 {{- end }}
 {{- range slice "outfit-latin" "inter-latin" }}

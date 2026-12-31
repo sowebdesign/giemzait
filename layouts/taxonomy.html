@@ -1,0 +1,15 @@
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . | markdownify }}</div>{{ end }}
+</header>
+<div class="siatka">
+  {{- range .Data.Terms.Alphabetical }}
+  <article class="post-entry">
+    <h2><a class="karta-link" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></h2>
+    <p class="karta-opis">{{ .Page.Description }}</p>
+    <p class="karta-meta">Wpisy: {{ .Count }}</p>
+  </article>
+  {{- end }}
+</div>
+{{- end }}

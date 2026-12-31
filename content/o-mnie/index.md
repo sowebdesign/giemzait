@@ -1,15 +1,12 @@
 ---
 title: O mnie
+layout: o-mnie
 description: Cześć, tu Tomek. To mój cyfrowy notatnik o nowych technologiach i tym co mnie interesuje. Poznaj moje opinie i narzędzia z jakich korzystam.
 hideMeta: true
 ShowToc: false
 ShowBreadCrumbs: false
 ShowPostNavLinks: false
 ---
-Na co dzień projektuję strony internetowe dla małych firm. Robię to jako [SOWEB](https://soweb.pl/), jednoosobowo: od pierwszego szkicu, przez teksty, po moment, w którym strona rusza. Wcześniej przez 12 lat prowadziłem własną firmę, więc dobrze wiem, jak to wygląda po drugiej stronie biurka.
-
-Mieszkam w Kudowie-Zdroju i pracuję zdalnie z ludźmi z całej Polski.
-
 ## Skąd ten blog
 
 Przy stronach ciągle coś trzeba rozgryźć. Domena nie chce się podpiąć, poczta ląduje w spamie, a program, który miał oszczędzić godzinę, zjada całe popołudnie. Zwykle kończy się tak, że siedzę nad tym, aż zadziała.
@@ -28,4 +25,4 @@ Piszę prosto. Jeśli czegoś nie da się wyjaśnić normalnym językiem, to pew
 
 ## Pogadajmy
 
-Znajdziesz mnie na [iksie](https://x.com/tomaszgiemza). A jeśli potrzebujesz strony, zapraszam na [soweb.pl](https://soweb.pl/).
+Znajdziesz mnie na [iksie](https://x.com/tomaszgiemza).

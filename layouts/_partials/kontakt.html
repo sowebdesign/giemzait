@@ -1,18 +1,7 @@
-{{- /* Ciemny blok na dole: na wpisach zachęta do kontaktu, na pozostałych stronach oferta. Plus obsługa e-maila. */ -}}
-{{- if not (or (eq .Layout "kontakt") (eq .Layout "search") (eq .Kind "404")) }}
-{{- $b := site.Params.blokOferta }}{{ if eq .Section "wpisy" }}{{ $b = site.Params.blokWpis }}{{ end }}
-{{- with $b }}
-<section class="cta" aria-labelledby="cta-tytul">
-  <h2 id="cta-tytul">{{ .tytul }}</h2>
-  <p>{{ .tekst }}</p>
-  <p class="przyciski">{{ range $i, $p := .przyciski }}{{ if ne ($p.url | relURL) $.RelPermalink }}<a class="przycisk{{ if $i }} przycisk-jasny{{ end }}" href="{{ $p.url | relURL }}">{{ $p.tekst }}</a>{{ end }}{{ end }}</p>
-</section>
-{{- end }}
-{{- end }}
+{{- /* Obsługa linków z e-mailem. W kodzie strony nie ma gotowego adresu; składa go przeglądarka. */ -}}
 <div id="mail-info" class="mail-info" role="status"></div>
-{{- /* W kodzie strony nie ma gotowego adresu; składa go przeglądarka */}}
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
+  (function () {
     var info = document.getElementById("mail-info"), czas;
     document.querySelectorAll(".ikona-mail").forEach(function (a) {
       var adres = a.dataset.n + String.fromCharCode(64) + a.dataset.d, t = a.querySelector(".mail-tekst");
@@ -28,5 +17,5 @@
         }, function () {});
       });
     });
-  });
+  })();
 </script>

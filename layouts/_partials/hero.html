@@ -1,9 +1,10 @@
-{{- /* Nagłówek strony z siatką w tle: etykieta, tytul, opis, przyciski */ -}}
+{{- /* Góra strony głównej i „O mnie”: zdjęcie w kole, tytuł i opis z hugo.yaml (homeInfoParams) */ -}}
+{{- with site.Params.homeInfoParams }}
 <div class="hero">
-  {{- with .etykieta }}<p class="hero-etykieta">{{ . }}</p>{{ end }}
-  <h1>{{ .tytul | markdownify }}</h1>
-  {{- with .opis }}<p class="hero-opis">{{ . | markdownify }}</p>{{ end }}
-  {{- with .przyciski }}
-  <p class="przyciski">{{ range $i, $p := . }}<a class="przycisk{{ if $i }} przycisk-jasny{{ end }}" href="{{ $p.url | relURL }}">{{ $p.tekst }}</a>{{ end }}</p>
-  {{- end }}
+  {{- with .zdjecie }}<img class="hero-zdjecie" src="{{ . | relURL }}" width="168" height="168" alt="{{ site.Params.author }}" fetchpriority="high">{{ end }}
+  <div>
+    <h1>{{ .Title | markdownify }}</h1>
+    {{- with .Content }}<p class="hero-opis">{{ . | markdownify }}</p>{{ end }}
+  </div>
 </div>
+{{- end }}

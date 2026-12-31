@@ -1,0 +1,7 @@
+{{- /* Przejście między stronami listy wpisów */ -}}
+{{- if gt .TotalPages 1 }}
+<nav class="pagination" aria-label="Strony">
+  {{- with .Prev }}<a class="prev" href="{{ .URL }}">« {{ i18n "prev_page" }}</a>{{ end }}
+  {{- with .Next }}<a class="next" href="{{ .URL }}">{{ i18n "next_page" }} »</a>{{ end }}
+</nav>
+{{- end }}
