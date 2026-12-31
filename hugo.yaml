@@ -1,4 +1,4 @@
-# Główna konfiguracja bloga giemza.it
+# Główna konfiguracja giemza.it
 baseURL: https://giemza.it/
 title: giemza.it
 locale: pl-PL
@@ -63,7 +63,7 @@ params:
 
   # Góra strony głównej (sekcja pod spodem: content/_index.md)
   homeInfoParams:
-    etykieta: Strony internetowe i blog
+    etykieta: Strony internetowe
     Title: "Cześć! Jestem Tomek i projektuję strony"
     Content: >-
       Projektuję strony dla małych firm. Na blogu piszę o narzędziach,
@@ -75,7 +75,7 @@ params:
   # Ciemny blok na dole stron
   blokOferta:
     tytul: Potrzebujesz strony?
-    tekst: Opowiedz mi o swojej firmie. Przygotuję plan i stałą cenę.
+    tekst: Opowiedz mi o swojej firmie. Przygotuję plan i dobrą cenę.
     przyciski:
       - { tekst: Napisz do mnie, url: kontakt/ }
       - { tekst: Zobacz ofertę, url: oferta/strony-internetowe/ }
@@ -94,9 +94,8 @@ params:
     telefon: "725 667 231"
 
   socialIcons:
-    - { name: github, title: GitHub, url: "https://github.com/sowebdesign" }
     - { name: x, title: X, url: "https://x.com/tomaszgiemza" }
-
+    
   assets:
     favicon: favicon.ico
     theme_color: "#171717"
