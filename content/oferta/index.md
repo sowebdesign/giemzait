@@ -23,7 +23,7 @@ przyciski:
 
 ## Ile kosztuje strona
 
-- **Strona wizytówka** Jedna strona z opisem firmy, ofertą i kontaktem. Dobra na start. Cena: 600 zł
+- **Strona wizytówka** Jedna strona z opisem firmy, ofertą i kontaktem. Dobra na start. **Cena: 600 zł**
 - **Strona firmowa** Kilka podstron: oferta, o firmie, realizacje i kontakt. **Cena: 800 zł**
 - **Strona z dodatkami** Większa strona, na przykład z blogiem albo rezerwacjami. **Cena: 1000 zł**
 
