@@ -23,7 +23,7 @@ Prywatne notatki trzymaj w `_prywatne/`. Ten folder nie trafia na GitHub, więc 
 ## Ustawienia
 
 - Teksty strony głównej, autor, kontakt i linki: `hugo.yaml`
-- Kolory i fonty: `assets/css/extended/giemza.css` (nagłówki Outfit, tekst Inter, pliki w `static/fonts/`)
+- Kolory i fonty: `assets/css/extended/giemza.css` (nagłówki Outfit, tekst Inter, pliki w `static/fonts/`, tylko znaki łacińskie, w tym polskie)
 - Wygląd wzorowany na szablonie astro-cloudflare-starter (MIT, Milzam Shidqi Z)
 - Motyw: PaperMod, commit `2ede2cd` z 20.12.2026. Folderu `themes/` nie edytuj.
 - Hugo: 0.173.2, ustawione w `.github/workflows/publikacja.yml`

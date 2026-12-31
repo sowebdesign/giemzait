@@ -1,4 +1,0 @@
-{{- define "main" }}
-{{ partial "hero.html" (dict "etykieta" .Params.etykieta "tytul" (or .Params.naglowek .Title) "opis" .Description "przyciski" .Params.przyciski) }}
-{{ partial "sekcje.html" . }}
-{{- end }}

@@ -7,7 +7,6 @@ timeZone: Europe/Warsaw
 theme: PaperMod
 removePathAccents: true
 enableRobotsTXT: true
-enableInlineShortcodes: false
 summaryLength: 30
 pagination:
   pagerSize: 50   # tyle wpisów mieści się na jednej stronie listy

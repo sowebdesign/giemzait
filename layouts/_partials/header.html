@@ -1,5 +1,7 @@
 {{- /* Nagłówek: logo, menu z hugo.yaml, szukaj, motyw, menu na telefonie */ -}}
 {{- $tu := .RelPermalink }}
+{{- /* Wpisy mają adres bez /wpisy/, więc dział rozpoznajemy po folderze; kategorie należą do Wpisów */}}
+{{- $dzial := printf "/%s/" (cond (eq .Kind "term") "wpisy" .Section) }}
 <a class="pomin" href="#tresc">Przejdź do treści</a>
 <header class="header">
   <div class="header-nav">
@@ -7,7 +9,7 @@
     <nav id="menu" class="menu-glowne" aria-label="Główne menu">
       <ul>
         {{- range site.Menus.main }}
-        <li><a href="{{ .URL }}"{{ if hasPrefix $tu .URL }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        <li><a href="{{ .URL }}"{{ if eq $tu .URL }} aria-current="page"{{ else if eq $dzial .URL }} aria-current="true"{{ end }}>{{ .Name }}</a></li>
         {{- end }}
       </ul>
     </nav>

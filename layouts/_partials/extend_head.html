@@ -1,7 +1,4 @@
-{{- /* Puste kategorie i działy oraz strona 404 poza Google; kategoria wraca sama po pierwszym wpisie */ -}}
-{{- if or (eq .Kind "404") (and (in (slice "term" "section") .Kind) (not .RegularPages)) }}
-<meta name="robots" content="noindex, follow">
-{{- end }}
-{{- range slice "outfit-latin" "inter-latin" }}
+{{- /* Fonty pobierane od razu, razem z polskimi znakami */ -}}
+{{- range slice "outfit-latin" "outfit-latin-ext" "inter-latin" "inter-latin-ext" }}
 <link rel="preload" href="{{ printf "fonts/%s-wght-normal.woff2" . | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- end }}

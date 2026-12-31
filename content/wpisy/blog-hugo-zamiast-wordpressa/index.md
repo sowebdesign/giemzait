@@ -30,7 +30,7 @@ WordPress to dobre narzędzie. Problem w tym, że często wybieramy go z przyzwy
 
 Gdy wchodzisz na stronę WordPress serwer uruchamia kod, pyta bazę danych i dopiero odsyła wynik. Można to przyspieszyć wtyczką do cache, ale to kolejna rzecz do pilnowania. Hugo robi to raz, przy publikacji. Potem na serwerze leżą gotowe pliki.
 
-| | WordPress | Hugo + GitHub Pages |
+| Cecha | WordPress | Hugo + GitHub Pages |
 |---|---|---|
 | Baza danych | tak | nie |
 | Panel logowania | tak | nie |
@@ -40,6 +40,7 @@ Gdy wchodzisz na stronę WordPress serwer uruchamia kod, pyta bazę danych i dop
 | Próg wejścia | niski | średni |
 
 Nie ma panelu logowania, więc boty nie mają czego atakować. Do pilnowania zostaje konto na GitHubie, dlatego mam logowanie dwuskładnikowe.
+
 **WordPress nadal ma sens**, gdy potrzebujesz sklepu, rezerwacji, kont użytkowników albo gdy stronę ma edytować ktoś, kto nie chce słyszeć o Gicie. GitHub Pages zresztą [nie jest przeznaczone do prowadzenia sklepu ani biznesu online](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
 ## Z czego składa się mój blog
@@ -114,7 +115,7 @@ Dopóki jest `draft: true`, wpisu nie ma na stronie.
 
 W ustawieniach Obsidiana wyłącz **Wikilinki**. Linki w stylu `[[notatka]]` działają tylko w Obsidianie, na blogu zostaną zwykłym tekstem w nawiasach.
 
-![Valut Obsidiana z Hugo](obsidian-hugo.webp)
+![Vault Obsidiana z Hugo](obsidian-hugo.webp)
 
 ## Krok 5: publikowanie przez Git
 
@@ -128,8 +129,8 @@ Przy okazji mam kopię zapasową z historią. Każdą wersję każdego wpisu mog
 
 Nie z magicznej wtyczki, tylko z tego, czego na stronie nie ma:
 
-- **Zoptymalizowany kod.** Na stronie jest tyko to co potrzebuję.
-- **Brak zdjęć na stronie głównej.** Same karty z tekstem.
+- **Zoptymalizowany kod.** Na stronie jest tylko to, czego potrzebuję.
+- **Mało obrazków.** Na stronie głównej jest jedno małe zdjęcie i karty z tekstem.
 - **Brak skryptów śledzących.** Nie ma Google Analytics, więc nie ma też banera cookies.
 - **Gotowe pliki HTML.** Serwer niczego nie liczy.
 
@@ -138,9 +139,10 @@ Efekt: na symulowanym telefonie z wolnym internetem główna treść pojawia si�
 Dla porządku: 100 w kategorii SEO nie oznacza pierwszego miejsca w Google. Oznacza, że technicznie nic nie przeszkadza. Resztę musi zrobić treść.
 
 ![Wynik PageSpeed 100/100](pagespeed-100.webp)
+
 ## Czy polecam
 
-Tak, jeśli piszesz głównie teksty i nie przeraża Cię edycja pliku konfiguracyjnego. Pierwsze ustawienie wymaga cierpliwości. Ja korzystałem przy tym z pomocy Claude Code i dzięki temu poszło dużo szybciej. Od pomysłu do publikacje posta minęło mniej niż 2 godziny :-)
+Tak, jeśli piszesz głównie teksty i nie przeraża Cię edycja pliku konfiguracyjnego. Pierwsze ustawienie wymaga cierpliwości. Ja korzystałem przy tym z pomocy Claude Code i dzięki temu poszło dużo szybciej. Od pomysłu do publikacji posta minęło mniej niż 2 godziny :-)
 
 Nie, jeśli potrzebujesz sklepu albo chcesz wszystko wyklikać.
 

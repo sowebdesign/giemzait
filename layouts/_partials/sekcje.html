@@ -1,6 +1,0 @@
-{{- /* Dzieli tekst strony na sekcje po nagłówkach ##. Lista "-" to karty, lista "1." to kroki. */ -}}
-{{- range $i, $c := split .Content "<h2" }}
-{{- if strings.TrimSpace $c }}
-<section class="sekcja md-sekcja">{{ if $i }}{{ printf "<h2%s" $c | safeHTML }}{{ else }}{{ $c | safeHTML }}{{ end }}</section>
-{{- end }}
-{{- end }}

@@ -1,4 +1,4 @@
-{{- /* Kopia baseof.html z PaperMod; zmiany: kontakt.html, stopka.html, klasa "szeroka" i tytuły w <head> */ -}}
+{{- /* Kopia baseof.html z PaperMod; zmiany: stopka.html, kontakt.html (obsługa e-maila), szukaj-okno.html, klasa "szeroka", tytuły i robots w <head> */ -}}
 {{- if lt hugo.Version "0.158.0" }}
 {{- errorf "=> hugo v0.158.0 or greater is required for hugo-PaperMod to build " }}
 {{- end -}}
@@ -20,6 +20,9 @@
     {{- $head = replace $head (printf "<title>%s</title>" site.Title) (printf "<title>%s</title>" site.Params.tytulGlowna) }}
     {{- else if eq .Kind "404" }}
     {{- $head = replace $head .Title "Nie znaleziono strony" }}
+    {{- end }}
+    {{- if partial "ukryta.html" . }}
+    {{- $head = replace $head `content="index, follow"` `content="noindex, follow"` }}
     {{- end }}
     {{- $head | safeHTML }}
 </head>

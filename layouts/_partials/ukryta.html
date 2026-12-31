@@ -1,0 +1,2 @@
+{{- /* Czy strona ma być poza Google: 404, spis kategorii (zastępują go filtry na stronie Wpisy) oraz puste kategorie i działy */ -}}
+{{- return or (in (slice "404" "taxonomy") .Kind) (and (in (slice "term" "section") .Kind) (not .RegularPages)) -}}

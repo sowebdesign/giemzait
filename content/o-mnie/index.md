@@ -6,6 +6,7 @@ hideMeta: true
 ShowToc: false
 ShowBreadCrumbs: false
 ShowPostNavLinks: false
+hiddenInRss: true
 ---
 ## Skąd ten blog
 
@@ -19,7 +20,7 @@ Szkoda, żeby ta wiedza zostawała w mojej głowie, bo po miesiącu i tak jej ta
 - **Programy**, z których korzystam, i te, z którymi szybko się pożegnałem.
 - **Bezpieczeństwo** bez straszenia, że Twoje dane znowu wyciekły.
 - **AI** w codziennej pracy: co pomaga, a co tylko dobrze wygląda na filmiku.
-- **Moje przemyślenia i lifestyle** - od poranna kawy po nocne filozofowanie.
+- **Moje przemyślenia i lifestyle** - od porannej kawy po nocne filozofowanie.
 
 Piszę prosto. Jeśli czegoś nie da się wyjaśnić normalnym językiem, to pewnie sam jeszcze tego nie rozumiem.
 
