@@ -64,11 +64,10 @@ params:
   # Góra strony głównej (sekcja pod spodem: content/_index.md)
   homeInfoParams:
     etykieta: Strony internetowe i blog
-    Title: "Cześć! Jestem Tomek 👋
-    projektuję strony"
+    Title: "Cześć! Jestem Tomek i projektuję strony"
     Content: >-
       Projektuję strony dla małych firm. Na blogu piszę o narzędziach,
-      programach i sztucznej inteligencji, które sam sprawdzam.
+      programach i sztucznej inteligencji, które sam używam.
     przyciski:
       - { tekst: Zobacz ofertę, url: oferta/strony-internetowe/ }
       - { tekst: Czytaj blog, url: wpisy/ }
