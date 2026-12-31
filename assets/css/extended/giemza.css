@@ -13,6 +13,7 @@
   --theme: #0a0a0a; --entry: #171717; --primary: #fafafa; --secondary: #a8a8a8; --tertiary: #333;
   --content: #dedede; --code-block-bg: #171717; --code-bg: #262626; --border: #333;
 }
+body { font-size: 16px; }
 body, button, input { font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
 h1, h2, h3, .logo-link { font-family: "Outfit", "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; text-wrap: balance; }
 code, pre, kbd { font-family: "Cascadia Code", Consolas, ui-monospace, Menlo, monospace; }
@@ -45,7 +46,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 body { overflow-x: clip; }
 .hero-etykieta { display: inline-block; padding: 6px 16px; margin-bottom: 20px; border: 1px solid var(--border); border-radius: 99px; background: var(--code-bg); color: var(--primary); font-size: 14px; font-weight: 700; }
 .hero h1 { max-width: 20ch; margin: 0 auto; font-size: clamp(36px, 5.4vw, 56px); font-weight: 600; line-height: 1.1; }
-.hero-opis { max-width: 38rem; margin: 20px auto 0; color: var(--secondary); font-size: 18px; line-height: 1.6; }
+.hero-opis { max-width: 38rem; margin: 20px auto 0; color: var(--secondary); font-size: 16px; line-height: 1.6; }
 .przyciski { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
 .przycisk { padding: 12px 24px; border: 1px solid var(--primary); border-radius: 99px; background: var(--primary); color: var(--theme); font-weight: 600; box-shadow: var(--cien); transition: opacity .15s; }
 .przycisk:hover { opacity: .85; }
@@ -84,10 +85,11 @@ body { overflow-x: clip; }
 
 /* Wpisy i zwykłe strony */
 .page-header h1, .post-title { font-size: clamp(32px, 4.6vw, 44px); font-weight: 600; line-height: 1.15; }
-.post-description { color: var(--secondary); font-size: 18px; line-height: 1.6; }
+.post-description { color: var(--secondary); font-size: 16px; line-height: 1.6; }
 .breadcrumbs { margin-bottom: 14px; }
 .post-meta { margin-top: 12px; }
 .md-content { line-height: 1.75; }
+.md-content code { font-size: 14px; }
 .md-content h2, .md-content h3 { font-weight: 600; }
 .md-content a { color: var(--primary); text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; box-shadow: none; }
 .md-content a:hover { text-decoration-thickness: 2px; }
