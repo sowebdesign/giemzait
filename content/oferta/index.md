@@ -14,25 +14,25 @@ przyciski:
 ---
 ## Co dostajesz
 
-- **Projekt** Wygląd dopasowany do Twojej firmy, sprawdzony na telefonie i komputerze.
-- **Teksty** Piszę je za Ciebie, prostym językiem i pod pytania Twoich klientów.
-- **Uruchomienie** Strona trafia do sieci pod Twoim adresem.
-- **Instrukcja** Pokazuję, jak samodzielnie zmieniać treści.
-- **Podstawy SEO** Tytuły, opisy i budowa strony czytelna dla Google.
-- **Opieka po starcie** Jeśli chcesz, dalej dbam o stronę.
+- **Wygląd i grafika** Łączę UX/UI z grafiką, żeby strona budowała zaufanie.
+- **Teksty pod sprzedaż** Piszę je za Ciebie, prostym językiem i pod pytania Twoich klientów.
+- **Wdrożenie i hosting** Strona trafia do sieci, konfiguracja domeny, poczty i hostingu.
+- **SEO i AI Search** Buduję logiczną strukturę pod pozycjonowanie i cytowania w AI.
+- **Samodzielność** Uczysz się obsługi na żywym przykładzie, bez zależności od wykonawcy.
+- **Opieka po starcie** Jeśli chcesz, dalej dbam o stronę i dokonuję na niej zmian.
 
 ## Ile kosztuje strona
 
-- **Strona wizytówka** Jedna strona z opisem firmy, ofertą i kontaktem. Dobra na start. **Cena: 600 zł**
+- **Strona wizytówka** Jedna strona z opisem firmy, ofertą i kontaktem. Dobra na start. Cena: 600 zł
 - **Strona firmowa** Kilka podstron: oferta, o firmie, realizacje i kontakt. **Cena: 800 zł**
 - **Strona z dodatkami** Większa strona, na przykład z blogiem albo rezerwacjami. **Cena: 1000 zł**
 
 ## Jak pracujemy
 
-1. **Rozmowa** Opowiadasz o firmie, klientach i o tym, czego dziś brakuje.
+1. **Rozmowa** Opowiadasz o firmie, klientach i o tym, co strona ma robić dla Ciebie.
 2. **Plan i wycena** Dostajesz listę podstron, termin i stałą cenę. Dopiero wtedy decydujesz.
-3. **Projekt i teksty** Oglądasz stronę na telefonie i komputerze, a potem zgłaszasz poprawki.
-4. **Start** Strona rusza, a Ty wiesz, jak ją aktualizować.
+3. **Projekt i teksty** Oglądasz stronę na telefonie i komputerze, a potem zgłaszasz zmiany.
+4. **Start** Strona rusza, a Ty wiesz, jak ją aktualizować i pozycjonować w Google i AI.
 
 ## Częste pytania
 
