@@ -1,7 +1,7 @@
 ---
 title: O mnie
 layout: o-mnie
-description: Cześć, tu Tomek. To mój cyfrowy notatnik o nowych technologiach i tym co mnie interesuje. Poznaj moje opinie i narzędzia z jakich korzystam.
+description: Cześć, tu Tomek. To mój cyfrowy notatnik o nowych technologiach i o tym, co mnie interesuje. Poznaj moje opinie i narzędzia, z jakich korzystam.
 hideMeta: true
 ShowToc: false
 ShowBreadCrumbs: false

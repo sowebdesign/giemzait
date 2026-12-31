@@ -28,7 +28,7 @@ Poniżej cała droga, razem z błędami, które zrobiłem po drodze.
 
 WordPress to dobre narzędzie. Problem w tym, że często wybieramy go z przyzwyczajenia, a nie z potrzeby.
 
-Gdy wchodzisz na stronę WordPress serwer uruchamia kod, pyta bazę danych i dopiero odsyła wynik. Można to przyspieszyć wtyczką do cache, ale to kolejna rzecz do pilnowania. Hugo robi to raz, przy publikacji. Potem na serwerze leżą gotowe pliki.
+Gdy wchodzisz na stronę WordPress, serwer uruchamia kod, pyta bazę danych i dopiero odsyła wynik. Można to przyspieszyć wtyczką do cache, ale to kolejna rzecz do pilnowania. Hugo robi to raz, przy publikacji. Potem na serwerze leżą gotowe pliki.
 
 | Cecha | WordPress | Hugo + GitHub Pages |
 |---|---|---|
@@ -127,7 +127,7 @@ Przy okazji mam kopię zapasową z historią. Każdą wersję każdego wpisu mog
 
 ## Skąd wzięło się 100/100
 
-Nie z magicznej wtyczki, tylko z tego, czego na stronie nie ma:
+Nie z magicznej wtyczki, tylko z prostoty:
 
 - **Zoptymalizowany kod.** Na stronie jest tylko to, czego potrzebuję.
 - **Mało obrazków.** Na stronie głównej jest jedno małe zdjęcie i karty z tekstem.
