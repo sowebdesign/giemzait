@@ -1,30 +1,32 @@
-{{- with site.Params.kontakt }}
-<section class="kontakt" id="kontakt" aria-labelledby="kontakt-tytul">
-  <h2 id="kontakt-tytul">Kontakt</h2>
-  {{- with .tekst }}<p>{{ . }}</p>{{ end }}
-  {{ partial "social_icons.html" (dict) }}
-  {{- if and .emailNazwa .emailDomena }}
-  {{- /* W kodzie strony nie ma gotowego adresu; składa go przeglądarka */}}
-  <noscript><p>E-mail: {{ .emailNazwa }} (małpa) {{ .emailDomena }}</p></noscript>
-  <div id="mail-info" class="mail-info" role="status"></div>
-  <script>
-    (function () {
-      var info = document.getElementById("mail-info"), czas;
-      document.querySelectorAll(".ikona-mail").forEach(function (a) {
-        var adres = a.dataset.n + String.fromCharCode(64) + a.dataset.d;
-        a.href = "mail" + "to:" + adres;
-        a.addEventListener("click", function () {
-          if (!navigator.clipboard) return;
-          navigator.clipboard.writeText(adres).then(function () {
-            info.textContent = "Skopiowano adres: " + adres;
-            info.classList.add("widoczny");
-            clearTimeout(czas);
-            czas = setTimeout(function () { info.classList.remove("widoczny"); }, 4000);
-          }, function () {});
-        });
-      });
-    })();
-  </script>
-  {{- end }}
+{{- /* Ciemny blok na dole: na wpisach zachęta do kontaktu, na pozostałych stronach oferta. Plus obsługa e-maila. */ -}}
+{{- if not (or (eq .Layout "kontakt") (eq .Layout "search") (eq .Kind "404")) }}
+{{- $b := site.Params.blokOferta }}{{ if eq .Section "wpisy" }}{{ $b = site.Params.blokWpis }}{{ end }}
+{{- with $b }}
+<section class="cta" aria-labelledby="cta-tytul">
+  <h2 id="cta-tytul">{{ .tytul }}</h2>
+  <p>{{ .tekst }}</p>
+  <p class="przyciski">{{ range $i, $p := .przyciski }}{{ if ne ($p.url | relURL) $.RelPermalink }}<a class="przycisk{{ if $i }} przycisk-jasny{{ end }}" href="{{ $p.url | relURL }}">{{ $p.tekst }}</a>{{ end }}{{ end }}</p>
 </section>
 {{- end }}
+{{- end }}
+<div id="mail-info" class="mail-info" role="status"></div>
+{{- /* W kodzie strony nie ma gotowego adresu; składa go przeglądarka */}}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var info = document.getElementById("mail-info"), czas;
+    document.querySelectorAll(".ikona-mail").forEach(function (a) {
+      var adres = a.dataset.n + String.fromCharCode(64) + a.dataset.d, t = a.querySelector(".mail-tekst");
+      a.href = "mail" + "to:" + adres;
+      if (t) t.textContent = adres;
+      a.addEventListener("click", function () {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(adres).then(function () {
+          info.textContent = "Skopiowano adres: " + adres;
+          info.classList.add("widoczny");
+          clearTimeout(czas);
+          czas = setTimeout(function () { info.classList.remove("widoczny"); }, 4000);
+        }, function () {});
+      });
+    });
+  });
+</script>

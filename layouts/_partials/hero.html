@@ -1,0 +1,9 @@
+{{- /* Nagłówek strony z siatką w tle: etykieta, tytul, opis, przyciski */ -}}
+<div class="hero">
+  {{- with .etykieta }}<p class="hero-etykieta">{{ . }}</p>{{ end }}
+  <h1>{{ .tytul | markdownify }}</h1>
+  {{- with .opis }}<p class="hero-opis">{{ . | markdownify }}</p>{{ end }}
+  {{- with .przyciski }}
+  <p class="przyciski">{{ range $i, $p := . }}<a class="przycisk{{ if $i }} przycisk-jasny{{ end }}" href="{{ $p.url | relURL }}">{{ $p.tekst }}</a>{{ end }}</p>
+  {{- end }}
+</div>

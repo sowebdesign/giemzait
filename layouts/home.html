@@ -1,0 +1,11 @@
+{{- define "main" }}
+{{- $h := site.Params.homeInfoParams }}
+{{ partial "hero.html" (dict "etykieta" $h.etykieta "tytul" $h.Title "opis" $h.Content "przyciski" $h.przyciski) }}
+{{ partial "sekcje.html" . }}
+{{- $wpisy := (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse }}
+<section class="sekcja">
+  <h2>Najnowsze wpisy</h2>
+  <div class="siatka">{{ range first 6 $wpisy }}{{ partial "karta.html" . }}{{ end }}</div>
+  {{- if gt (len $wpisy) 6 }}<p class="przyciski"><a class="przycisk przycisk-jasny" href="{{ "wpisy/" | relURL }}">Wszystkie wpisy</a></p>{{ end }}
+</section>
+{{- end }}

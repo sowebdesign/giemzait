@@ -1,0 +1,9 @@
+{{- /* Karta wpisu na listach */ -}}
+<article class="post-entry">
+  {{- with .GetTerms "kategorie" }}
+  <p class="karta-kategorie">{{ range . }}<a class="etykieta" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>
+  {{- end }}
+  <h2 class="entry-hint-parent"><a class="karta-link" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} <small>(szkic)</small>{{ end }}</h2>
+  <p class="karta-opis">{{ or .Description (.Summary | plainify | htmlUnescape) }}</p>
+  <p class="karta-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time> · {{ i18n "read_time" .ReadingTime }} czytania</p>
+</article>

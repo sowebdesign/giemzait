@@ -1,0 +1,21 @@
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ if eq .Section "wpisy" }}Blog{{ else }}{{ .Title }}{{ end }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . | markdownify }}</div>{{ end }}
+</header>
+<nav class="filtry" aria-label="Kategorie">
+  <a href="{{ "wpisy/" | relURL }}"{{ if eq .Section "wpisy" }} aria-current="page"{{ end }}>Wszystkie</a>
+  {{- $tu := . }}{{ range site.Taxonomies.kategorie.Alphabetical }}
+  <a href="{{ .Page.RelPermalink }}"{{ if eq .Page $tu }} aria-current="page"{{ end }}>{{ .Page.LinkTitle }}</a>
+  {{- end }}
+</nav>
+{{- with .Content }}<div class="post-content md-content">{{ . }}</div>{{ end }}
+{{- $p := .Paginate .RegularPages.ByDate.Reverse }}
+<div class="siatka">{{ range $p.Pages }}{{ partial "karta.html" . }}{{ else }}<p>W tej kategorii nie ma jeszcze wpisów.</p>{{ end }}</div>
+{{- if gt $p.TotalPages 1 }}
+<nav class="pagination" aria-label="Strony">
+  {{- with $p.Prev }}<a class="prev" href="{{ .URL }}">« {{ i18n "prev_page" }}</a>{{ end }}
+  {{- with $p.Next }}<a class="next" href="{{ .URL }}">{{ i18n "next_page" }} »</a>{{ end }}
+</nav>
+{{- end }}
+{{- end }}

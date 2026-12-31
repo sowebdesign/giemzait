@@ -2,3 +2,6 @@
 {{- if or (eq .Kind "404") (and (eq .Kind "term") (not .RegularPages)) }}
 <meta name="robots" content="noindex, follow">
 {{- end }}
+{{- range slice "outfit-latin" "inter-latin" }}
+<link rel="preload" href="{{ printf "fonts/%s-wght-normal.woff2" . | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- end }}

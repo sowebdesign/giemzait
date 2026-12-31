@@ -1,0 +1,16 @@
+<footer class="stopka">
+  <div class="stopka-srodek">
+    <div>
+      <a class="logo-link" href="{{ "" | absLangURL }}"><span class="logo-znak" aria-hidden="true">G</span>{{ site.Params.label.text }}</a>
+      <p>{{ site.Params.stopka }}</p>
+    </div>
+    <nav aria-label="Menu w stopce"><h2>Strony</h2><ul>{{ range site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}</ul></nav>
+    {{- with site.Params.kontakt }}
+    <div><h2>Kontakt</h2><ul>
+      <li><a class="ikona-mail" href="{{ "kontakt/" | relURL }}" data-n="{{ .emailNazwa }}" data-d="{{ .emailDomena }}"><span class="mail-tekst">{{ .emailNazwa }} (małpa) {{ .emailDomena }}</span></a></li>
+      <li><a href="tel:+48{{ replace .telefon " " "" }}">{{ .telefon }}</a></li>
+    </ul></div>
+    {{- end }}
+  </div>
+  <p class="stopka-dol">© {{ now.Year }} {{ site.Params.author }} · Strona działa na <a href="https://gohugo.io/">Hugo</a> i <a href="https://github.com/adityatelange/hugo-PaperMod/">PaperMod</a></p>
+</footer>

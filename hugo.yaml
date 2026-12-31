@@ -27,9 +27,10 @@ outputs:
 
 menus:
   main:
-    - { name: Kategorie, pageRef: /kategorie, weight: 20 }
+    - { name: Oferta, pageRef: /oferta, weight: 10 }
+    - { name: Blog, pageRef: /wpisy, weight: 20 }
     - { name: O mnie, pageRef: /o-mnie, weight: 30 }
-    - { name: Szukaj, pageRef: /szukaj, weight: 40 }
+    - { name: Kontakt, pageRef: /kontakt, weight: 40 }
 
 markup:
   highlight:
@@ -57,18 +58,40 @@ params:
   hideAuthor: true
   disableLangToggle: true
 
-  # Nagłówek strony głównej (oryginalny układ PaperMod)
+  hideFooter: true   # zamiast stopki motywu jest layouts/_partials/stopka.html
+  stopka: Strony internetowe dla małych firm oraz blog o narzędziach, programach i AI.
+
+  # Góra strony głównej (sekcja pod spodem: content/_index.md)
   homeInfoParams:
+    etykieta: Strony internetowe i blog
     Title: "Cześć! Jestem Tomek 👋"
     Content: >-
-      Piszę o narzędziach, programach i sztucznej inteligencji.
-      Tu zapisuję to, co sprawdzam i z czego korzystam.
+      Projektuję strony dla małych firm. Na blogu piszę o narzędziach,
+      programach i sztucznej inteligencji, które sam sprawdzam.
+    przyciski:
+      - { tekst: Zobacz ofertę, url: oferta/strony-internetowe/ }
+      - { tekst: Czytaj blog, url: wpisy/ }
 
-  # Blok na dole każdej strony
+  # Ciemny blok na dole stron
+  blokOferta:
+    tytul: Potrzebujesz strony?
+    tekst: Opowiedz mi o swojej firmie. Przygotuję plan i stałą cenę.
+    przyciski:
+      - { tekst: Napisz do mnie, url: kontakt/ }
+      - { tekst: Zobacz ofertę, url: oferta/strony-internetowe/ }
+  # Ten sam blok pod wpisami i na liście wpisów
+  blokWpis:
+    tytul: Masz pytanie albo uwagę?
+    tekst: Napisz. A jeśli potrzebujesz strony, zobacz, jak pracuję.
+    przyciski:
+      - { tekst: Kontakt, url: kontakt/ }
+      - { tekst: Oferta, url: oferta/strony-internetowe/ }
+
+  # E-mail i telefon na stronie Kontakt i w stopce
   kontakt:
-    tekst: Masz pytanie albo uwagę do wpisu? Napisz.
     emailNazwa: tomek          # część przed @; nie wpisuj tu całego adresu, repo jest publiczne
     emailDomena: giemza.it
+    telefon: "725 667 231"
 
   socialIcons:
     - { name: github, title: GitHub, url: "https://github.com/sowebdesign" }
@@ -76,4 +99,4 @@ params:
 
   assets:
     favicon: favicon.ico
-    theme_color: "#1d4ed8"
+    theme_color: "#171717"

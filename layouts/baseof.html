@@ -1,4 +1,4 @@
-{{- /* Kopia baseof.html z PaperMod; zmiany: wiersz z kontakt.html i tytuły w <head> */ -}}
+{{- /* Kopia baseof.html z PaperMod; zmiany: kontakt.html, stopka.html, klasa "szeroka" i tytuły w <head> */ -}}
 {{- if lt hugo.Version "0.158.0" }}
 {{- errorf "=> hugo v0.158.0 or greater is required for hugo-PaperMod to build " }}
 {{- end -}}
@@ -24,16 +24,14 @@
     {{- $head | safeHTML }}
 </head>
 
-{{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) }}
-<body class="list" id="top">
-{{- else }}
-<body id="top">
-{{- end }}
+{{- $waska := and .IsPage (not (in (slice "oferta" "kontakt") .Layout)) }}
+<body class="{{ if $waska }}waska{{ else }}list szeroka{{ end }}" id="top">
     {{ partialCached "header.html" . .Page -}}
-    <main class="main">
+    <main class="main" id="tresc">
         {{- block "main" . }}{{ end }}
     </main>
-    {{ partialCached "kontakt.html" . }}
+    {{ partial "kontakt.html" . }}
+    {{ partialCached "stopka.html" . }}
     {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
 </body>
 

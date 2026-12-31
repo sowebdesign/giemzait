@@ -1,4 +1,4 @@
-{{- /* Dane schema.org: Person + WebSite, BlogPosting, ProfilePage, BreadcrumbList */ -}}
+{{- /* Dane schema.org: Person + WebSite, BlogPosting, Service, ContactPage, ProfilePage, BreadcrumbList */ -}}
 {{- $home := site.Home.Permalink }}
 {{- $personID := printf "%s#autor" $home }}
 {{- $sameAs := slice }}{{ range site.Params.socialIcons }}{{ $sameAs = $sameAs | append .url }}{{ end }}
@@ -17,6 +17,10 @@
   {{- $graph = $graph | append $post }}
 {{- else if and .IsPage (eq .RelPermalink ("o-mnie/" | relURL)) }}
   {{- $graph = $graph | append (dict "@type" "ProfilePage" "url" .Permalink "name" .Title "inLanguage" "pl-PL" "mainEntity" $person) }}
+{{- else if and .IsPage (eq .Layout "oferta") }}
+  {{- $graph = $graph | append (dict "@type" "Service" "name" .Title "description" .Description "url" .Permalink "serviceType" "Projektowanie stron internetowych" "areaServed" (dict "@type" "Country" "name" "Polska") "provider" $person) }}
+{{- else if and .IsPage (eq .Layout "kontakt") }}
+  {{- $graph = $graph | append (dict "@type" "ContactPage" "name" .Title "url" .Permalink "inLanguage" "pl-PL" "mainEntity" $person) }}
 {{- end }}
 {{- if not (or .IsHome (eq .Kind "404")) }}
   {{- $items := slice }}
