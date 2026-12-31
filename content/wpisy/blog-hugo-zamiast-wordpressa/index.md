@@ -128,7 +128,7 @@ Przy okazji mam kopię zapasową z historią. Każdą wersję każdego wpisu mog
 
 Nie z magicznej wtyczki, tylko z tego, czego na stronie nie ma:
 
-- **Font systemowy.** Na Windowsie to Segoe UI, który jest już na komputerze. Nic się nie pobiera.
+- **Zoptymalizowany kod.** Na stronie jest tyko to co potrzebuję.
 - **Brak zdjęć na stronie głównej.** Same karty z tekstem.
 - **Brak skryptów śledzących.** Nie ma Google Analytics, więc nie ma też banera cookies.
 - **Gotowe pliki HTML.** Serwer niczego nie liczy.
