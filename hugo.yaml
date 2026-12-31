@@ -68,13 +68,7 @@ params:
       Piszę o narzędziach, programach i sztucznej inteligencji.
       Tu zapisuję to, co sprawdzam i z czego korzystam.
 
-  # Ciemny baner na stronie głównej (e-mail bierze z pola kontakt)
-  baner:
-    tytul: Masz pytanie albo uwagę?
-    przyciskEmail: Napisz do mnie
-    link: { tekst: Sprawdź ofertę, url: "https://soweb.pl/" }
-
-  # E-mail w banerze i w stopce
+  # E-mail pod ikoną w stopce
   kontakt:
     emailNazwa: tomek          # część przed @; nie wpisuj tu całego adresu, repo jest publiczne
     emailDomena: giemza.it

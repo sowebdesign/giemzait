@@ -24,7 +24,7 @@
     {{- $head | safeHTML }}
 </head>
 
-{{- $waska := .IsPage }}
+{{- $waska := and .IsPage (ne .Layout "o-mnie") }}
 <body class="{{ if $waska }}waska{{ else }}list szeroka{{ end }}" id="top">
     {{ partialCached "header.html" . .Page -}}
     <main class="main" id="tresc">

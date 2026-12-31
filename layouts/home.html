@@ -4,19 +4,4 @@
 {{- $strony := (where site.RegularPages "Section" .id).ByDate.Reverse }}
 {{ partial "dzial.html" (merge . (dict "url" (printf "%s/" .id) "strony" $strony)) }}
 {{- end }}
-{{- with site.Params.baner }}
-<section class="cta" id="kontakt" aria-labelledby="kontakt-tytul">
-  <h2 id="kontakt-tytul">{{ .tytul }}</h2>
-  {{- $baner := . }}
-  {{- with site.Params.kontakt }}
-  <p>Mój e-mail: <a class="ikona-mail" href="#kontakt" data-n="{{ .emailNazwa }}" data-d="{{ .emailDomena }}"><span class="mail-tekst">{{ .emailNazwa }} (małpa) {{ .emailDomena }}</span></a></p>
-  {{- end }}
-  <div class="cta-linki">
-    {{- with site.Params.kontakt }}
-    <a class="przycisk ikona-mail" href="#kontakt" data-n="{{ .emailNazwa }}" data-d="{{ .emailDomena }}">{{ $baner.przyciskEmail }}</a>
-    {{- end }}
-    {{- with .link }}<a class="przycisk przycisk-jasny" href="{{ .url }}">{{ .tekst }}</a>{{ end }}
-  </div>
-</section>
-{{- end }}
 {{- end }}
