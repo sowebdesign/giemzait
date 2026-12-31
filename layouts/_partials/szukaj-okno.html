@@ -1,0 +1,124 @@
+{{- /* Okno wyszukiwania: Ctrl+K (na Macu ⌘K) albo lupa w nagłówku. Dane z /index.json, pobierane przy pierwszym otwarciu. */ -}}
+<dialog id="szukaj-okno" class="szukaj-okno" aria-label="Szukaj na stronie">
+  <div class="szukaj-gora">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="szukaj-pole" type="text" placeholder="Szukaj na stronie" autocomplete="off" spellcheck="false" maxlength="64" role="combobox" aria-label="Szukaj na stronie" aria-expanded="true" aria-controls="szukaj-wyniki" aria-autocomplete="list">
+    <button type="button" id="szukaj-zamknij" aria-label="Zamknij wyszukiwanie">Esc</button>
+  </div>
+  <ul id="szukaj-wyniki" role="listbox" aria-label="Wyniki"></ul>
+  <p id="szukaj-info" class="szukaj-info" role="status"></p>
+</dialog>
+<script>
+  (function () {
+    var okno = document.getElementById("szukaj-okno"), pole = document.getElementById("szukaj-pole"),
+        lista = document.getElementById("szukaj-wyniki"), info = document.getElementById("szukaj-info"),
+        lupa = document.getElementById("szukaj-przycisk"), dane = null, wybrany = -1;
+    if (!okno.showModal) return;
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) lupa.querySelector("kbd").textContent = "⌘ K";
+
+    // Bez polskich znaków i wielkości liter; długość tekstu się nie zmienia
+    function prosty(t) {
+      return Array.from(t, function (z) {
+        var p = z.toLowerCase().replace("ł", "l").normalize("NFD")[0];
+        return z.length === 1 ? p : z;
+      }).join("");
+    }
+    function zaznacz(el, tekst, slowa) {
+      var p = prosty(tekst), i = 0;
+      while (i < tekst.length) {
+        var gdzie = -1, ile = 0;
+        slowa.forEach(function (s) {
+          var n = p.indexOf(s, i);
+          if (n > -1 && (gdzie < 0 || n < gdzie || (n === gdzie && s.length > ile))) { gdzie = n; ile = s.length; }
+        });
+        if (gdzie < 0) break;
+        el.append(tekst.slice(i, gdzie));
+        var m = document.createElement("mark");
+        m.textContent = tekst.slice(gdzie, gdzie + ile);
+        el.append(m);
+        i = gdzie + ile;
+      }
+      el.append(tekst.slice(i));
+    }
+    function wybierz(n) {
+      var w = lista.children;
+      if (w[wybrany]) w[wybrany].setAttribute("aria-selected", "false");
+      wybrany = w.length ? (n + w.length) % w.length : -1;
+      if (wybrany < 0) { pole.removeAttribute("aria-activedescendant"); return; }
+      w[wybrany].setAttribute("aria-selected", "true");
+      w[wybrany].scrollIntoView({ block: "nearest" });
+      pole.setAttribute("aria-activedescendant", w[wybrany].id);
+    }
+    function znajdz(slowa) {
+      return dane.map(function (d) {
+        var pkt = 0;
+        var jest = slowa.every(function (s) {
+          var t = d.pt.indexOf(s) > -1, g = d.pg.indexOf(s) > -1, c = d.pc.indexOf(s) > -1;
+          pkt += t ? 10 : g ? 5 : 1;
+          return t || g || c;
+        });
+        return { d: d, pkt: jest ? pkt : 0 };
+      }).filter(function (w) { return !slowa.length || w.pkt; });
+    }
+    function szukaj() {
+      if (!dane) return;
+      var slowa = prosty(pole.value).split(/\s+/).filter(Boolean);
+      var wyniki = znajdz(slowa);
+      if (!wyniki.length) {   // druga próba bez końcówek: "narzędzia" znajdzie też "narzędzie"
+        slowa = slowa.map(function (s) { return s.length > 5 ? s.slice(0, -2) : s; });
+        wyniki = znajdz(slowa);
+      }
+      if (slowa.length) wyniki.sort(function (a, b) { return b.pkt - a.pkt; });
+      lista.textContent = "";
+      wyniki.slice(0, 8).forEach(function (w, i) {
+        var li = document.createElement("li"), a = document.createElement("a"), t = document.createElement("strong");
+        li.id = "szukaj-w" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false");
+        a.href = w.d.url; a.tabIndex = -1;
+        zaznacz(t, w.d.tytul, slowa); a.append(t);
+        if (w.d.tresc) {
+          var od = 0, o = document.createElement("span");
+          slowa.some(function (s) { od = w.d.pc.indexOf(s); return od > -1; });
+          od = od > 40 ? w.d.tresc.indexOf(" ", od - 40) + 1 : 0;
+          zaznacz(o, (od ? "… " : "") + w.d.tresc.slice(od, od + 110).trim() + "…", slowa);
+          a.append(o);
+        }
+        li.addEventListener("mousemove", function () { if (wybrany !== i) wybierz(i); });
+        li.append(a); lista.append(li);
+      });
+      info.textContent = wyniki.length ? "" : "Nic nie znalazłem. Spróbuj innego słowa.";
+      wybrany = -1; wybierz(0);
+    }
+    function otworz() {
+      if (okno.open) return;
+      pole.value = ""; okno.showModal(); pole.focus();
+      if (dane) { szukaj(); return; }
+      info.textContent = "Wczytuję…";
+      fetch({{ "index.json" | relURL }}).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+        dane = j.map(function (d) {
+          var c = (d.content || "").normalize("NFC").replace(/\s+/g, " "), t = d.title.normalize("NFC");
+          return { tytul: t, url: d.permalink, tresc: c, pt: prosty(t), pc: prosty(c), pg: prosty((d.tags || []).join(" ")) };
+        });
+        szukaj();
+      }).catch(function () { info.textContent = "Nie udało się wczytać wyszukiwarki. Odśwież stronę."; });
+    }
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        okno.open ? okno.close() : otworz();
+      }
+    });
+    lupa.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); otworz();
+    });
+    pole.addEventListener("input", szukaj);
+    pole.addEventListener("keydown", function (e) {
+      if (e.isComposing) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); wybierz(wybrany + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); wybierz(wybrany - 1); }
+      else if (e.key === "Enter" && lista.children[wybrany]) { e.preventDefault(); lista.children[wybrany].firstChild.click(); }
+    });
+    document.getElementById("szukaj-zamknij").addEventListener("click", function () { okno.close(); });
+    okno.addEventListener("click", function (e) { if (e.target === okno) okno.close(); });
+  })();
+</script>

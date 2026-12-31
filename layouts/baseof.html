@@ -32,6 +32,7 @@
     </main>
     {{ partial "kontakt.html" . }}
     {{ partialCached "stopka.html" . }}
+    {{ partialCached "szukaj-okno.html" . }}
     {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
 </body>
 
