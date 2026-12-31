@@ -18,7 +18,7 @@ przyciski:
 - **Teksty pod sprzedaż** Piszę je za Ciebie, prostym językiem i pod pytania Twoich klientów.
 - **Wdrożenie i hosting** Strona trafia do sieci, konfiguracja domeny, poczty i hostingu.
 - **SEO i AI Search** Buduję logiczną strukturę pod pozycjonowanie i cytowania w AI.
-- **Samodzielność** Uczysz się obsługi na żywym przykładzie, bez zależności od wykonawcy.
+- **Samodzielność** Uczysz się obsługi strony, bez zależności od wykonawcy.
 - **Opieka po starcie** Jeśli chcesz, dalej dbam o stronę i dokonuję na niej zmian.
 
 ## Ile kosztuje strona
@@ -32,7 +32,7 @@ przyciski:
 1. **Rozmowa** Opowiadasz o firmie, klientach i o tym, co strona ma robić dla Ciebie.
 2. **Plan i wycena** Dostajesz listę podstron, termin i stałą cenę. Dopiero wtedy decydujesz.
 3. **Projekt i teksty** Oglądasz stronę na telefonie i komputerze, a potem zgłaszasz zmiany.
-4. **Start** Strona rusza, a Ty wiesz, jak ją aktualizować i pozycjonować w Google i AI.
+4. **Start** Strona rusza, a Ty wiesz, jak ją aktualizować i pozycjonować w Google/AI.
 
 ## Częste pytania
 
