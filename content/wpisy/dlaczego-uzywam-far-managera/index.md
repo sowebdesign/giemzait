@@ -10,7 +10,7 @@ tags:
   - double commander
   - sftp
   - windows
-draft: true
+draft: false
 ---
 
 Far Manager wygląda jak program z czasów DOS-a. Dwa panele, tekst, niebieskie tło i żadnych ikonek. Używam go, bo w jednym oknie mam pliki, wiersz poleceń, edytor i połączenie z serwerem. Obok niego mam Total Commandera i też go używam. Poniżej piszę, co robię w którym i co wybrać, jeśli żaden z nich Ci nie pasuje.
