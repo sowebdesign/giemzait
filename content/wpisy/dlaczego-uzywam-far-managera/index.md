@@ -61,7 +61,7 @@ Składnię koloruje wtyczka [FarColorer](https://github.com/colorer/FarColorer),
 
 Total Commander pod `F4` domyślnie otwiera Notatnik, ale można tam ustawić dowolny edytor, na przykład Notepad++. To też dobre rozwiązanie, tylko że edytor jest wtedy osobnym programem.
 
-[far-manager](far-manager.jpg)
+![far-manager](far-manager.jpg)
 
 ## Rozszerzalność
 
