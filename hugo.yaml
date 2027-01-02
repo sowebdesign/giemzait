@@ -43,7 +43,7 @@ params:
     text: "Giemza.it" 
   env: production
   tytulGlowna: "Giemza.it - blog o nowych technologiach, AI i internecie"   # tytuł w Google
-  description: Blog o narzędziach, programach i sztucznej inteligencji.
+  description: Nazywam się Tomasz Giemza. To mój cyfrowy notatnik o AI, programach i internecie – znajdziesz tu praktyczne testy oraz narzędzia, których sam używam.
   author: Tomasz Giemza
   mainSections: [wpisy]
   images: [og-domyslny.jpg]      # grafika udostępniania, 1200x630
