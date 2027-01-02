@@ -83,7 +83,7 @@ Total Commander też ma mnóstwo wtyczek: do archiwów, podglądu, systemów pli
 | Próg wejścia | wysoki | średni |
 | Pochodzenie | Rosja | Szwajcaria |
 
-**Total Commander wygrywa**, gdy potrzebuję narzędzi pod ręką. Zbiorcza zmiana nazw, porównywanie i synchronizacja katalogów czy podgląd miniatur są w nim gotowe i wygodne. Łatwiej go też polecić komuś, kto całe życie używał Eksploratora. Licencję kupuje się raz, a [aktualizacje są dla zarejestrowanych użytkowników darmowe](https://www.pcwelt.de/article/3105544/total-commander-11-57-ist-da-geniales-tool-in-neuer-version.html).
+**Total Commander wygrywa**, gdy potrzebuję narzędzi pod ręką. Zbiorcza zmiana nazw, porównywanie i synchronizacja katalogów czy podgląd miniatur są w nim gotowe i wygodne. Łatwiej go też polecić komuś, kto całe życie używał Eksploratora. Licencję kupuje się raz, a aktualizacje są dla zarejestrowanych użytkowników darmowe.
 
 **Far wygrywa**, gdy pracuję z klawiatury, w konsoli i na serwerze albo chcę szybko coś poprawić w pliku. Jest lekki i nie odrywa mnie od wiersza poleceń.
 
