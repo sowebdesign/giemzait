@@ -113,6 +113,8 @@ body { overflow-x: clip; }
 .stopka { border-top: 1px solid var(--border); background: var(--code-bg); }
 .stopka p { color: var(--secondary); font-size: 15px; line-height: 1.6; }
 .stopka div div p { margin-top: 12px; }
+.stopka-srodek > div:first-child { flex: 1 1 300px; }   /* długi opis łamie się w swojej kolumnie */
+.stopka div div p { max-width: 60ch; }
 .stopka-prawa { text-align: right; }
 .stopka .social-icons { margin-right: -10px; }
 .stopka .social-icons a { color: var(--primary); }
