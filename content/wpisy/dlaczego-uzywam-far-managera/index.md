@@ -125,3 +125,5 @@ Dlatego trzymam się kilku zasad: pobieram programy tylko z oficjalnych stron ([
 - Potrzebujesz tylko SFTP: **WinSCP**.
 
 Ja zostaję przy dwóch pierwszych. Far otwieram do pracy z serwerem i konsolą, a Total Commandera do większych porządków w plikach. Jeśli nigdy nie używałeś Fara, daj mu tydzień. Pierwszego dnia będzie dziwnie, a potem zaczniesz naciskać `F5` w Eksploratorze i dziwić się, że nic się nie kopiuje.
+
+*Tomek Giemza*
